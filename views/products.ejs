@@ -1,0 +1,85 @@
+<%- include('partials/header', { title: 'Products' }) %>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    margin: 15px 0 8px;
+    color: #333;
+  }
+
+  .card p {
+    font-size: 16px;
+    color: #4b672e;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .card a {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #4b672e;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: background 0.3s ease;
+  }
+
+  .card a:hover {
+    background: #3b5222;
+  }
+
+  @media (max-width: 600px) {
+    .card img {
+      height: 180px;
+    }
+  }
+</style>
+
+<div class="grid">
+  <% products.forEach(p => { %>
+    <div class="card">
+      <img src="<%= p.image %>" alt="<%= p.name %>" />
+      <h3><%= p.name %></h3>
+      <p>₹<%= p.price %></p>
+      <a href="/product/<%= p._id %>">View</a>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

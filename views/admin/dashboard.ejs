@@ -1,0 +1,157 @@
+<%- include('../partials/header', { title: 'Admin Dashboard' }) %>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #4b672e; /* Updated Title Color */
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+    text-align: center;
+  }
+
+  .btn {
+    background: #4b672e; /* Updated Button Color */
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    display: inline-block;
+    text-decoration: none;
+    margin: 10px 5px;
+    transition: background 0.3s ease;
+  }
+
+  .btn:hover {
+    background: #3c5426; /* Slightly darker */
+  }
+
+  h3 {
+    font-size: 24px;
+    margin-top: 40px;
+    color: #4b672e; /* Updated Section Titles Color */
+  }
+
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+
+  .simple-table th,
+  .simple-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+
+  .simple-table th {
+    background: #f1f3f6;
+    font-weight: 500;
+    color: #4b672e; /* Header Text Color */
+  }
+
+  .simple-table tr:hover {
+    background: #f9fafc;
+  }
+
+  .simple-table button {
+    padding: 6px 10px;
+    background: #e53935;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .simple-table button:hover {
+    background: #c62828;
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 26px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      width: calc(100% - 40px);
+      margin: 10px auto;
+    }
+
+    .simple-table th,
+    .simple-table td {
+      padding: 10px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+  <h2>Admin Dashboard</h2>
+  <p>Welcome, <%= adminUser %></p>
+
+  <p>
+    <a class="btn" href="/admin/product/add">+ Add Product</a>
+    <a class="btn" href="/admin/blog/add">+ Add Blog</a>
+  </p>
+
+  <h3>Products</h3>
+  <table class="simple-table">
+    <thead><tr><th>Name</th><th>Price</th><th>Action</th></tr></thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.name %></td>
+          <td>₹ <%= p.price %></td>
+          <td>
+            <form method="POST" action="/admin/product/<%= p._id %>/delete" style="display:inline;">
+              <button onclick="return confirm('Delete product?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h3>Blogs</h3>
+  <table class="simple-table">
+    <thead><tr><th>Title</th><th>Action</th></tr></thead>
+    <tbody>
+      <% blogs.forEach(b => { %>
+        <tr>
+          <td><%= b.title %></td>
+          <td>
+            <form method="POST" action="/admin/blog/<%= b._id %>/delete" style="display:inline;">
+              <button onclick="return confirm('Delete blog?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

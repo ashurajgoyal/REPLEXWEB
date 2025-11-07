@@ -1,0 +1,70 @@
+<%- include('partials/header', { title: 'Products' }) %>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    margin: 15px;
+    color: #333;
+  }
+
+  .card h3 a {
+    text-decoration: none;
+    color: #4b672e;
+    transition: color 0.3s ease;
+  }
+
+  .card h3 a:hover {
+    color: #3b5222;
+  }
+
+  @media (max-width: 600px) {
+    .card img {
+      height: 160px;
+    }
+  }
+</style>
+
+<div class="grid">
+  <% blogs.forEach(b => { %>
+    <div class="card">
+      <img src="<%= b.image %>" alt="<%= b.title %>" />
+      <h3><a href="/blog/<%= b._id %>"><%= b.title %></a></h3>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

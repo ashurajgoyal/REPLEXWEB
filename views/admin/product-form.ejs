@@ -1,0 +1,93 @@
+<%- include('../partials/header', { title: 'Add Product' }) %>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .form-container {
+    max-width: 700px;
+    background: #fff;
+    margin: 50px auto;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  }
+
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    color: #4b672e;
+    margin-bottom: 25px;
+  }
+
+  .admin-form input,
+  .admin-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s ease;
+  }
+
+  .admin-form input:focus,
+  .admin-form textarea:focus {
+    border-color: #4b672e;
+  }
+
+  .admin-form textarea {
+    min-height: 150px;
+    resize: none;
+  }
+
+  .admin-form button {
+    background: #4b672e;
+    color: #fff;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease;
+  }
+
+  .admin-form button:hover {
+    background: #3b5222;
+  }
+
+  @media (max-width: 600px) {
+    .form-container {
+      margin: 20px;
+      padding: 25px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    .admin-form button {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <h2>Add New Product</h2>
+  <form method="POST" action="/admin/product/add" enctype="multipart/form-data" class="admin-form">
+    <input name="name" placeholder="Enter product name" required />
+    <input name="price" placeholder="Enter price" type="number" min="0" required />
+    <input type="file" name="image" accept="image/*" />
+    <textarea name="description" placeholder="Write a product description"></textarea>
+    <button type="submit">Save Product</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

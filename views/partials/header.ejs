@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReplaX | Eco-friendly Lifestyle Products</title>
+
+  <!-- Premium Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav-100">
+  <div class="nav-top-text">Eco-friendly Lifestyle Products</div>
+
+  <nav class="nav-main">
+    <div class="nav-left">
+      <a href="/" class="nav-logo">ReplaX</a>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <a style="color: #4b672e; text-decoration: none;" href="/">Home</a>
+        <a style="color: #4b672e; text-decoration: none;" href="/products">Products</a>
+        <a style="color: #4b672e; text-decoration: none;" href="/blogs">Blog</a>
+        <a style="color: #4b672e; text-decoration: none;"  href="/about">About</a>
+
+        <% if (adminUser) { %>
+          <a style="color: #4b672e; text-decoration: none;" href="/admin/dashboard">Dashboard</a>
+          <a style="color: #4b672e; text-decoration: none;"  href="/admin/logout">Logout</a>
+        <% } else { %>
+        <% } %>
+    </ul>
+
+    <div class="nav-right">
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      
+      <button class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<style>
+  /* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f6f6dd;
+  color: #355c28;
+}
+
+/* Top text banner */
+.nav-top-text {
+  background: #4b672e;
+  color: #fff;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Main Navbar */
+.nav-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+}
+
+.nav-logo {
+  font-size: 28px;
+  font-weight: 600;
+  color: #355c28;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #5c685a;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #355c28;
+  font-weight: 600;
+}
+
+/* Right icons & mobile toggle */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-right a {
+  color: #355c28;
+  font-size: 20px;
+  transition: 0.3s ease;
+}
+
+.nav-right a:hover {
+  opacity: 0.7;
+}
+
+/* Hamburger Icon */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 26px;
+  height: 3px;
+  background: #355c28;
+  transition: 0.4s;
+  border-radius: 2px;
+}
+
+/* Animation for open state */
+.nav-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-main {
+    padding: 18px 25px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+    background: #f6f6dd;
+    padding: 25px 0;
+    transform: translateY(-200%);
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+  }
+
+  .nav-links.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+</style>
+
+<script>
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  navToggle.addEventListener("click", () => {
+    navToggle.classList.toggle("open");
+    navLinks.classList.toggle("show");
+  });
+</script>
+
+</body>
+</html>
